@@ -41,10 +41,6 @@ public class TraineePageTest {
 
         assertEquals("Стажировка в ИТ компании ASTON",actualTitle);
 
-
-
-
-
     }
 
 }
