@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
@@ -47,9 +48,9 @@ public class QaEngineerPageTest {
     public void buttonLeaveRequest(){
 
         driver.findElement(By.xpath("//button[normalize-space()='Оставить заявку']")).click();
+        WebElement minorTitle = driver.findElement(By.xpath("//h3[text()='Персональная информация']"));
 
-
-
+        assertEquals("Персональная информация ", minorTitle.getText());
 
     }
 }
