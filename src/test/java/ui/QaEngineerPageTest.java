@@ -50,7 +50,7 @@ public class QaEngineerPageTest {
         driver.findElement(By.xpath("//button[normalize-space()='Оставить заявку']")).click();
         WebElement minorTitle = driver.findElement(By.xpath("//h3[text()='Персональная информация']"));
 
-        assertEquals("Персональная информация ", minorTitle.getText());
+        assertEquals("Персональная информация", minorTitle.getText());
 
     }
 }
