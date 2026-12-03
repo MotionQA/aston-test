@@ -1,53 +1,38 @@
 package ui;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+
+import MotionQA.pageObjects.QaEngineerPage;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.PageLoadStrategy;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class QaEngineerPageTest {
-    WebDriver driver ;
-    private static final String BASE_URL = "https://career.astondev.ru/trainee/qa-engineer-java";
-
-    @BeforeEach
-    void setup(){
-        ChromeOptions options = new ChromeOptions();
-        options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-
-        driver = new ChromeDriver(options);
-
-        driver.manage().window().maximize();
-        driver.get(BASE_URL);
+public class QaEngineerPageTest extends BaseTest {
 
 
-    }
 
-    @AfterEach
-    void tearDown(){
-        driver.quit();
-    }
 
     @Test
     public void openQaEngineerPageTest(){
+        QaEngineerPage qaEngineerPage = new QaEngineerPage(driver);
+        qaEngineerPage.open();
 
-        String actualTitle = driver.getTitle();
 
-        assertEquals("Стажировка для QA инженеров Java — ASTON",actualTitle);
+        String actualTitle = qaEngineerPage.getTitle();
+
+        assertEquals("Стажировка для QA инженеров Java — ASTON", actualTitle);
 
     }
 
     @Test
     public void buttonLeaveRequest(){
+        QaEngineerPage qaEngineerPage = new QaEngineerPage(driver);
+        qaEngineerPage.open();
+
 
         driver.findElement(By.xpath("//button[normalize-space()='Оставить заявку']")).click();
+
+
         WebElement minorTitle = driver.findElement(By.xpath("//h3[text()='Персональная информация']"));
 
         assertEquals("Персональная информация", minorTitle.getText());
